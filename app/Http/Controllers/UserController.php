@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\Request;
 use App\Models\User;
 use Hash;
-use Illuminate\Http\Request;
 use Alert;
+
+use function Laravel\Prompts\alert;
 
 class UserController extends Controller
 {
@@ -14,8 +16,8 @@ class UserController extends Controller
      */
     public function index()
     {
-        $user = User::all();
-        return view('user.index', compact('user'));
+        $users = User::all();
+        return view('users.index', compact('users'));
     }
 
     /**
@@ -23,33 +25,33 @@ class UserController extends Controller
      */
     public function create()
     {
-        return view('user.create');
+        return view('users.tambah');
     }
 
     /**
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
-    {
-        // memvalidasi inputan
-        $this->validate($request, [
-            'name' => 'required',
-            'email' => 'required|email',
-            'password' => 'required',
-            'level' => 'required'
-        ]);
+{
+    // memvalidasi inputan
+    $this->validate($request, [
+        'name'      => 'required',
+        'email'     => 'required|email|unique:users,email',
+        'password'  => 'required',
+        'level'     => 'required'
+    ]);
 
-        // insert data ke database
-        User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
-            'level' => $request->level,
-        ]);
+    // insert data ke database
+    User::create([
+        'name'      => $request->name,
+        'email'     => $request->email,
+        'password'  => Hash::make($request->password),
+        'level'     => $request->level,
+    ]);
 
-        Alert::success('Sukses', 'Berhasil Menambahkan User Baru');
-        return redirect()->route('user.index');
-    }
+    Alert::success('Sukses', 'Berhasil Menambahkan User Baru');
+    return redirect()->route('pengguna.index');
+}
 
     /**
      * Display the specified resource.
@@ -64,7 +66,7 @@ class UserController extends Controller
      */
     public function edit(User $pengguna)
     {
-        return view('user.edit', compact('pengguna'));
+        return view('users.edit', compact('pengguna'));
     }
 
     /**
@@ -74,22 +76,22 @@ class UserController extends Controller
     {
         // memvalidasi inputan
         $this->validate($request, [
-            'name' => 'required',
-            'email' => 'required|email',
-            'password' => 'nullable',
-            'level' => 'required',
+            'name'      => 'required',
+            'email'     => 'required|email',
+            'password'  => 'nullable',
+            'level'     => 'required',
         ]);
 
         // update data ke database
         $pengguna->update([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => is_null($request->password) ? $pengguna->password : Hash::make($request->password),
-            'level' => $request->level,
+            'name'      => $request->name,
+            'email'     => $request->email,
+            'password'  => is_null($request->password) ? $pengguna->password : Hash::make($request->password),
+            'level'     => $request->level,
         ]);
 
         Alert::success('Sukses', 'Berhasil Mengupdate Pengguna');
-        return redirect()->route('user.index');
+        return redirect()->route('pengguna.index');
     }
 
     /**

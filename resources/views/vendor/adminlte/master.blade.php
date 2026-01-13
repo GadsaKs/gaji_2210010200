@@ -136,7 +136,7 @@
         @endif
     @endif
 
-    @include('sweetalert::alert')
+     @include('sweetalert::alert')
     {{-- Custom Scripts --}}
     @yield('adminlte_js')
 
