@@ -14,12 +14,12 @@
 
                 <div class="card-header">
                     <h2 class="card-title"><strong>Table Data karyawan</strong></h2>
-                    <a href="{{ route('jabatan.create') }}" class="btn btn-primary btn-md float-right"> Tambah Jabatan</a>
+                    <a href="{{ route('karyawan.create') }}" class="btn btn-primary btn-md float-right"> Tambah Karyawan</a>
                 </div>
 
                 <div class="card-body">
                     <div class="table-responsive">
-                        <table class="table table-bordered table-striped" id="jabatan">
+                        <table class="table table-bordered table-striped" id="karyawan">
                             <thead>
                                 <tr>
                                     <th>NO.</th>
@@ -73,6 +73,10 @@
                     {
                         data: 'email',
                         name: 'email'
+                    },
+                    {
+                        data: 'tanggal_masuk',
+                        name: 'tanggal_masuk'
                     },
                     {
                         data: 'aksi',

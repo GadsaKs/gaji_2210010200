@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Karyawan;
 use Illuminate\Http\Request;
+use DataTables;
 
 class KaryawanController extends Controller
 {
@@ -11,6 +13,7 @@ class KaryawanController extends Controller
      */
     public function index()
     {
+
         return view('masterdata.karyawan.index');
     }
 
@@ -60,5 +63,23 @@ class KaryawanController extends Controller
     public function destroy(string $id)
     {
         //
+    }
+
+    public function getKaryawan(Request $request)
+    {
+        if ($request->ajax()) {
+            $karyawan = Karyawan::all();
+            return DataTables::of($karyawan)
+                ->editColumn('aksi', function ($karyawan) {
+                    return view('partials._action', [
+                        'model' => $karyawan,
+                        'form_url' => route('karyawan.destroy', $karyawan->id),
+                        'edit_url' => route('karyawan.edit', $karyawan->id),
+                    ]);
+                })
+                ->addIndexColumn()
+                ->rawColumns(['aksi'])
+                ->make(true);
+        }
     }
 }

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\JabatanController;
+use App\Http\Controllers\KaryawanController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 
@@ -32,7 +33,11 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth']], function () {
         'getJabatan'
     ])->name('get.jabatan');
 
-    Route::resource('karyawan', JabatanController::class);
+    Route::resource('karyawan', KaryawanController::class);
+    Route::get('get-karyawan', [
+        KaryawanController::class,
+        'getKaryawan'
+    ])->name('get.karyawan');
 
     Route::get('print-pdf', [JabatanController::class, 'printPdf'])->name('print.jabatan');
     //kita tambahkan juga untuk memanggil method grafik dan export excel

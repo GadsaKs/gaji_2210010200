@@ -327,7 +327,7 @@ return [
             'icon' => 'fas fa-fw fa-star',
         ],
         [
-            'text' => 'Jabatan Karyawan',
+            'text' => 'Karyawan',
             'route' => 'karyawan.index',
             'icon' => 'fas fa-fw fa-user',
         ],
