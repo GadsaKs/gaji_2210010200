@@ -326,6 +326,11 @@ return [
             'route' => 'jabatan.index',
             'icon' => 'fas fa-fw fa-star',
         ],
+        [
+            'text' => 'Jabatan Karyawan',
+            'route' => 'karyawan.index',
+            'icon' => 'fas fa-fw fa-user',
+        ],
 
         ['header' => 'account_settings'],
         [
